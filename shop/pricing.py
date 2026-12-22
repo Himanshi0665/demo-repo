@@ -18,7 +18,12 @@ def add_tax(price_cents: int, rate_percent: int = TAX_RATE_PERCENT) -> int:
         raise ValueError("price_cents must not be negative")
     if rate_percent < 0:
         raise ValueError("rate_percent must not be negative")
-    return price_cents + round(price_cents * rate_percent / 100)
+    return round_to_nickel(price_cents + round(price_cents * rate_percent / 100))
+
+
+def round_to_nickel(cents: int) -> int:
+    """Round to the nearest multiple of 5 cents, as cash registers do."""
+    return (cents + 2) // 5 * 5
 
 
 def bulk_discount_percent(quantity: int) -> int:
