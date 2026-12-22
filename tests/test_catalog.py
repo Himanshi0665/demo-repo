@@ -1,6 +1,6 @@
 import pytest
 
-from shop.catalog import Product, add_product, connect, get_product, reduce_stock, search_products
+from shop.catalog import Product, add_product, connect, find_by_name, get_product, reduce_stock, search_products
 
 
 @pytest.fixture
@@ -19,6 +19,10 @@ def test_get_product(conn):
 
 def test_get_missing_product(conn):
     assert get_product(conn, "ZZ") is None
+
+
+def test_find_by_name(conn):
+    assert find_by_name(conn, "Teapot") == Product("C3", "Teapot", 2499, 3)
 
 
 def test_add_product_rejects_negative_price(conn):

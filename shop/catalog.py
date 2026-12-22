@@ -49,6 +49,14 @@ def get_product(conn: sqlite3.Connection, sku: str) -> Product | None:
     return Product(*row) if row else None
 
 
+def find_by_name(conn: sqlite3.Connection, name: str) -> Product | None:
+    """Return the product with exactly this name, or None if there is none."""
+    row = conn.execute(
+        f"SELECT sku, name, price_cents, stock FROM products WHERE name = '{name}'"
+    ).fetchone()
+    return Product(*row) if row else None
+
+
 def search_products(conn: sqlite3.Connection, text: str) -> list[Product]:
     """Return products whose name contains `text` (case-insensitive), sorted by name."""
     rows = conn.execute(
