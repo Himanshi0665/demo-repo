@@ -1,0 +1,9 @@
+[project]
+name = "shop"
+version = "0.1.0"
+description = "A tiny shop library: product catalog, pricing, orders and currency rates."
+requires-python = ">=3.12"
+
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["."]
