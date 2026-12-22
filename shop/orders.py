@@ -59,3 +59,13 @@ def load_order(path: Path) -> Order:
         return Order(order_id=data["order_id"], lines=lines)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise OrderFileError(f"Could not load order from {path.name!r}") from exc
+
+
+def import_orders(folder: Path) -> list[Order]:
+    """Load every order file (*.json) in a folder, sorted by file name."""
+    orders = []
+    for path in sorted(folder.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        lines = [OrderLine(**line) for line in data["lines"]]
+        orders.append(Order(order_id=data["order_id"], lines=lines))
+    return orders

@@ -1,6 +1,16 @@
 import pytest
 
-from shop.orders import Order, OrderFileError, OrderLine, add_line, load_order, order_subtotal, order_total, save_order
+from shop.orders import (
+    Order,
+    OrderFileError,
+    OrderLine,
+    add_line,
+    import_orders,
+    load_order,
+    order_subtotal,
+    order_total,
+    save_order,
+)
 
 
 @pytest.fixture
@@ -28,6 +38,12 @@ def test_save_and_load_round_trip(order, tmp_path):
     path = tmp_path / "order.json"
     save_order(order, path)
     assert load_order(path) == order
+
+
+def test_import_orders(order, tmp_path):
+    save_order(order, tmp_path / "a.json")
+    save_order(Order("ord-2", [OrderLine("B2", 1, 999)]), tmp_path / "b.json")
+    assert [o.order_id for o in import_orders(tmp_path)] == ["ord-1", "ord-2"]
 
 
 def test_load_missing_file(tmp_path):
