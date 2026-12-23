@@ -1,6 +1,6 @@
 import pytest
 
-from shop.rates import TIMEOUT_SECONDS, RateError, convert, fetch_rate
+from shop.rates import TIMEOUT_SECONDS, RateError, convert, fetch_rate, fetch_rates
 
 
 class FakeResponse:
@@ -68,3 +68,7 @@ def test_convert():
 def test_convert_rejects_zero_rate():
     with pytest.raises(ValueError):
         convert(1000, 0)
+
+
+def test_fetch_rates():
+    assert fetch_rates(["EUR", "GBP"], connection_factory=FakeConnection()) == {"EUR": 0.92, "GBP": 0.92}
