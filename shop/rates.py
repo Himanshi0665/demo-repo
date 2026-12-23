@@ -36,3 +36,15 @@ def convert(amount_cents: int, rate: float) -> int:
     if rate <= 0:
         raise ValueError("rate must be positive")
     return round(amount_cents * rate)
+
+
+def fetch_rates(currencies: list[str], host: str = RATES_HOST,
+                connection_factory=http.client.HTTPSConnection) -> dict[str, float]:
+    """Return the exchange rates for several currencies, as a dict from code to rate."""
+    rates = {}
+    for currency in currencies:
+        try:
+            rates[currency] = fetch_rate(currency, host, connection_factory)
+        except Exception:
+            continue
+    return rates
