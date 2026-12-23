@@ -36,3 +36,10 @@ def convert(amount_cents: int, rate: float) -> int:
     if rate <= 0:
         raise ValueError("rate must be positive")
     return round(amount_cents * rate)
+
+
+def convert_to_base(amount_cents: int, rate: float) -> int:
+    """Convert an amount in the other currency back to the base currency (the reverse of convert)."""
+    if rate <= 0:
+        raise ValueError("rate must be positive")
+    return round(amount_cents * rate)

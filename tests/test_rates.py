@@ -1,6 +1,6 @@
 import pytest
 
-from shop.rates import TIMEOUT_SECONDS, RateError, convert, fetch_rate
+from shop.rates import TIMEOUT_SECONDS, RateError, convert, convert_to_base, fetch_rate
 
 
 class FakeResponse:
@@ -68,3 +68,7 @@ def test_convert():
 def test_convert_rejects_zero_rate():
     with pytest.raises(ValueError):
         convert(1000, 0)
+
+
+def test_convert_to_base():
+    assert convert_to_base(500, 1.0) == 500
