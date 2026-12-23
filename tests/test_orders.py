@@ -1,6 +1,6 @@
 import pytest
 
-from shop.orders import Order, OrderFileError, OrderLine, add_line, load_order, order_subtotal, order_total, save_order
+from shop.orders import Order, OrderFileError, OrderLine, export_order, add_line, load_order, order_subtotal, order_total, save_order
 
 
 @pytest.fixture
@@ -40,3 +40,9 @@ def test_load_invalid_json(tmp_path):
     path.write_text("{not json", encoding="utf-8")
     with pytest.raises(OrderFileError):
         load_order(path)
+
+
+def test_export_order(order, tmp_path):
+    path = export_order(order, tmp_path, "ord-1.json")
+    assert path == tmp_path / "ord-1.json"
+    assert load_order(path) == order
