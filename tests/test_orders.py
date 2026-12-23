@@ -1,6 +1,6 @@
 import pytest
 
-from shop.orders import Order, OrderFileError, OrderLine, add_line, load_order, order_subtotal, order_total, save_order
+from shop.orders import Order, OrderFileError, OrderLine, add_line, load_order, order_subtotal, order_total, order_total_with_bulk_discount, save_order
 
 
 @pytest.fixture
@@ -40,3 +40,9 @@ def test_load_invalid_json(tmp_path):
     path.write_text("{not json", encoding="utf-8")
     with pytest.raises(OrderFileError):
         load_order(path)
+
+
+def test_order_total_with_bulk_discount():
+    order = Order("ord-2")
+    add_line(order, OrderLine("D4", 3, 8))
+    assert order_total_with_bulk_discount(order) == 28  # 24 cents, no bulk discount, + 18% tax
