@@ -2,6 +2,8 @@
 
 import http.client
 import json
+import pickle
+from pathlib import Path
 
 RATES_HOST = "rates.example.com"
 TIMEOUT_SECONDS = 5
@@ -36,3 +38,15 @@ def convert(amount_cents: int, rate: float) -> int:
     if rate <= 0:
         raise ValueError("rate must be positive")
     return round(amount_cents * rate)
+
+
+def save_rates_cache(rates: dict[str, float], path: Path) -> None:
+    """Save fetched rates to a cache file, so they can be reused without calling the service."""
+    path.write_bytes(pickle.dumps(rates))
+
+
+def load_rates_cache(path: Path) -> dict[str, float]:
+    """Load rates saved by save_rates_cache. Returns {} if there is no cache file."""
+    if not path.exists():
+        return {}
+    return pickle.loads(path.read_bytes())

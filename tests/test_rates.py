@@ -1,6 +1,6 @@
 import pytest
 
-from shop.rates import TIMEOUT_SECONDS, RateError, convert, fetch_rate
+from shop.rates import TIMEOUT_SECONDS, RateError, convert, fetch_rate, load_rates_cache, save_rates_cache
 
 
 class FakeResponse:
@@ -68,3 +68,13 @@ def test_convert():
 def test_convert_rejects_zero_rate():
     with pytest.raises(ValueError):
         convert(1000, 0)
+
+
+def test_rates_cache_round_trip(tmp_path):
+    path = tmp_path / "rates.cache"
+    save_rates_cache({"EUR": 0.92}, path)
+    assert load_rates_cache(path) == {"EUR": 0.92}
+
+
+def test_rates_cache_missing_file(tmp_path):
+    assert load_rates_cache(tmp_path / "missing.cache") == {}
