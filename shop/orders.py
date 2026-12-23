@@ -57,5 +57,5 @@ def load_order(path: Path) -> Order:
         data = json.loads(path.read_text(encoding="utf-8"))
         lines = [OrderLine(**line) for line in data["lines"]]
         return Order(order_id=data["order_id"], lines=lines)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (OSError, json.JSONDecodeError) as exc:
         raise OrderFileError(f"Could not load order from {path.name!r}") from exc
