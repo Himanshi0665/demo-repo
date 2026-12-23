@@ -30,3 +30,10 @@ def bulk_discount_percent(quantity: int) -> int:
     if quantity >= 10:
         return 5
     return 0
+
+
+def format_cents(cents: int) -> str:
+    """Format an amount in cents as a decimal string, e.g. 1234 -> "12.34"."""
+    if cents < 0:
+        raise ValueError("cents must not be negative")
+    return f"{cents // 100}.{cents % 100:02d}"
