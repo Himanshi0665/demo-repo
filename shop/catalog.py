@@ -69,3 +69,8 @@ def reduce_stock(conn: sqlite3.Connection, sku: str, quantity: int) -> None:
         )
     if cursor.rowcount == 0:
         raise ValueError(f"Not enough stock for {sku!r}")
+
+
+def count_products(conn: sqlite3.Connection) -> int:
+    """Number of products in the catalog."""
+    return conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
