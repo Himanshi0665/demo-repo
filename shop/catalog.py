@@ -69,3 +69,9 @@ def reduce_stock(conn: sqlite3.Connection, sku: str, quantity: int) -> None:
         )
     if cursor.rowcount == 0:
         raise ValueError(f"Not enough stock for {sku!r}")
+
+
+def total_stock_value(conn: sqlite3.Connection) -> int:
+    """Total value of everything in stock, in cents (price x stock over all products)."""
+    row = conn.execute("SELECT COALESCE(SUM(price_cents * stock), 0) FROM products").fetchone()
+    return row[0]
