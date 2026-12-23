@@ -1,6 +1,6 @@
 import pytest
 
-from shop.catalog import Product, add_product, connect, get_product, reduce_stock, search_products
+from shop.catalog import Product, add_product, connect, get_product, reduce_stock, restock, search_products
 
 
 @pytest.fixture
@@ -43,3 +43,8 @@ def test_reduce_stock_not_enough(conn):
     with pytest.raises(ValueError, match="Not enough stock"):
         reduce_stock(conn, "B2", 1)
     assert get_product(conn, "B2").stock == 0
+
+
+def test_restock(conn):
+    restock(conn, "B2", 5)
+    assert get_product(conn, "B2").stock == 5

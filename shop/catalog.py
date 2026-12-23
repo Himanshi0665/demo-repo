@@ -69,3 +69,13 @@ def reduce_stock(conn: sqlite3.Connection, sku: str, quantity: int) -> None:
         )
     if cursor.rowcount == 0:
         raise ValueError(f"Not enough stock for {sku!r}")
+
+
+def restock(conn: sqlite3.Connection, sku: str, quantity: int) -> None:
+    """Add `quantity` items to the stock of a product. Raises ValueError for an unknown SKU."""
+    if quantity <= 0:
+        raise ValueError("quantity must be positive")
+    with conn:
+        cursor = conn.execute("UPDATE products SET stock = ? WHERE sku = ?", (quantity, sku))
+    if cursor.rowcount == 0:
+        raise ValueError(f"Unknown product {sku!r}")
