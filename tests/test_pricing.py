@@ -1,6 +1,6 @@
 import pytest
 
-from shop.pricing import add_tax, apply_discount, bulk_discount_percent
+from shop.pricing import add_tax, apply_coupon, apply_discount, bulk_discount_percent
 
 
 def test_apply_discount():
@@ -29,3 +29,7 @@ def test_add_tax_rejects_negative_rate():
 @pytest.mark.parametrize("quantity, percent", [(0, 0), (9, 0), (10, 5), (49, 5), (50, 10)])
 def test_bulk_discount_percent(quantity, percent):
     assert bulk_discount_percent(quantity) == percent
+
+
+def test_apply_coupon():
+    assert apply_coupon(1000, 250) == 750

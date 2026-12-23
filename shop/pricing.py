@@ -30,3 +30,12 @@ def bulk_discount_percent(quantity: int) -> int:
     if quantity >= 10:
         return 5
     return 0
+
+
+def apply_coupon(price_cents: int, coupon_cents: int) -> int:
+    """Return the price after a fixed-amount coupon."""
+    if price_cents < 0:
+        raise ValueError("price_cents must not be negative")
+    if coupon_cents < 0:
+        raise ValueError("coupon_cents must not be negative")
+    return price_cents - coupon_cents
