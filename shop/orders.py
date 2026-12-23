@@ -59,3 +59,11 @@ def load_order(path: Path) -> Order:
         return Order(order_id=data["order_id"], lines=lines)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise OrderFileError(f"Could not load order from {path.name!r}") from exc
+
+
+def remove_line(order: Order, sku: str) -> None:
+    """Remove every line for this SKU from the order. Raises ValueError if the order has none."""
+    remaining = [line for line in order.lines if line.sku != sku]
+    if len(remaining) == len(order.lines):
+        raise ValueError(f"No line for {sku!r} in order {order.order_id!r}")
+    order.lines = remaining
