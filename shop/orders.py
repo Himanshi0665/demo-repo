@@ -59,3 +59,10 @@ def load_order(path: Path) -> Order:
         return Order(order_id=data["order_id"], lines=lines)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise OrderFileError(f"Could not load order from {path.name!r}") from exc
+
+
+def export_order(order: Order, folder: Path, filename: str) -> Path:
+    """Save the order as `filename` inside `folder` (e.g. a customer's download folder) and return the path."""
+    path = folder / filename
+    save_order(order, path)
+    return path
