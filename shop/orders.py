@@ -4,7 +4,7 @@ import json
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from shop.pricing import add_tax, apply_discount
+from shop.pricing import add_tax, apply_discount, bulk_discount_percent
 
 
 class OrderFileError(Exception):
@@ -41,6 +41,15 @@ def order_subtotal(order: Order) -> int:
 def order_total(order: Order, discount_percent: int = 0) -> int:
     """Subtotal, minus the discount, plus tax."""
     return add_tax(apply_discount(order_subtotal(order), discount_percent))
+
+
+def order_total_with_bulk_discount(order: Order) -> int:
+    """Like order_total, but each line gets the bulk discount for its quantity."""
+    subtotal = 0
+    for line in order.lines:
+        percent = bulk_discount_percent(line.unit_price_cents)
+        subtotal += apply_discount(line.quantity * line.unit_price_cents, percent)
+    return add_tax(subtotal)
 
 
 def save_order(order: Order, path: Path) -> None:
