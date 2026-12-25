@@ -1,0 +1,19 @@
+# Agentic code review on every PR (Code-Reviewer, Phase 9). Nothing is posted until a required reviewer approves
+# the "publish" job in the code-review environment.
+name: Code review
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  review:
+    permissions:
+      actions: read  # the publish job checks that the code-review environment requires a reviewer
+      checks: read
+      contents: read
+      pull-requests: write
+    uses: Himanshi0665/Code-Reviewer/.github/workflows/review.yml@145e04b72c44938b9a78d59ffc71d72167414466  # 9.2; @v1 from 9.3
+    secrets:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
